@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module RubyOverload
+module RbFunctionOverload
   # Installs the public method that routes calls to the right implementation.
   module Dispatcher
     # Defines +registry.name+ on +klass+. The registry is captured by the

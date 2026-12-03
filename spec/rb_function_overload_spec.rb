@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
-RSpec.describe RubyOverload do
-  # Builds an anonymous class that includes RubyOverload and evaluates +body+ in it.
+RSpec.describe RbFunctionOverload do
+  # Builds an anonymous class that includes RbFunctionOverload and evaluates +body+ in it.
   def build_class(&body)
     Class.new do
-      include RubyOverload
+      include RbFunctionOverload
       class_eval(&body)
     end
   end
@@ -95,7 +95,7 @@ RSpec.describe RubyOverload do
     end
 
     it "returns the method name from overload, like def" do
-      klass = Class.new { include RubyOverload }
+      klass = Class.new { include RbFunctionOverload }
       expect(klass.overload(:foo) { 1 }).to eq(:foo)
     end
 
@@ -135,7 +135,7 @@ RSpec.describe RubyOverload do
       klass = build_class { overload(:add) { |a, b| a + b } }
 
       expect { klass.overload(:add) { |x, y| x * y } }
-        .to raise_error(RubyOverload::DuplicateOverloadError,
+        .to raise_error(RbFunctionOverload::DuplicateOverloadError,
                         /overload :add with 2 arguments is already defined/)
     end
 
@@ -143,7 +143,7 @@ RSpec.describe RubyOverload do
       klass = build_class { overload(:add) { |a, b| a + b } }
       begin
         klass.overload(:add) { |x, y| x * y }
-      rescue RubyOverload::DuplicateOverloadError
+      rescue RbFunctionOverload::DuplicateOverloadError
         nil
       end
 
@@ -151,10 +151,10 @@ RSpec.describe RubyOverload do
     end
 
     it "raises when no block is given" do
-      klass = Class.new { include RubyOverload }
+      klass = Class.new { include RbFunctionOverload }
 
       expect { klass.overload(:nothing) }
-        .to raise_error(RubyOverload::InvalidOverloadError, /requires a block/)
+        .to raise_error(RbFunctionOverload::InvalidOverloadError, /requires a block/)
     end
 
     {
@@ -166,18 +166,18 @@ RSpec.describe RubyOverload do
       "block parameters" => proc { |a, &blk| [a, blk] }
     }.each do |label, implementation|
       it "rejects #{label} (out of scope for v0.1)" do
-        klass = Class.new { include RubyOverload }
+        klass = Class.new { include RbFunctionOverload }
 
         expect { klass.overload(:bad, &implementation) }
-          .to raise_error(RubyOverload::InvalidOverloadError, /only supports plain required/)
+          .to raise_error(RbFunctionOverload::InvalidOverloadError, /only supports plain required/)
       end
     end
 
     it "does not define the method when the first registration is rejected" do
-      klass = Class.new { include RubyOverload }
+      klass = Class.new { include RbFunctionOverload }
       begin
         klass.overload(:bad) { |a, b = 1| a + b }
-      rescue RubyOverload::InvalidOverloadError
+      rescue RbFunctionOverload::InvalidOverloadError
         nil
       end
 
@@ -301,6 +301,6 @@ RSpec.describe RubyOverload do
   end
 
   it "exposes a version" do
-    expect(RubyOverload::VERSION).to match(/\A\d+\.\d+\.\d+\z/)
+    expect(RbFunctionOverload::VERSION).to match(/\A\d+\.\d+\.\d+\z/)
   end
 end

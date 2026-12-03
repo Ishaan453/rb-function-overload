@@ -1,16 +1,16 @@
-# RubyOverload
+# RbFunctionOverload
 
 Argument-count-based method overloading for Ruby, with no runtime dependencies.
 
-Ruby keeps only the last definition of a method name. RubyOverload lets you
+Ruby keeps only the last definition of a method name. RbFunctionOverload lets you
 declare several implementations of the same instance method and picks the right
 one from the **number of positional arguments** in the call.
 
 ```ruby
-require "ruby_overload"
+require "rb_function_overload"
 
 class Calculator
-  include RubyOverload
+  include RbFunctionOverload
 
   overload(:add) { |a| a }
   overload(:add) { |a, b| a + b }
@@ -28,7 +28,7 @@ calculator.add(1, 2, 3, 4)  # ArgumentError: wrong number of arguments for
 ## Installation
 
 ```ruby
-gem "ruby_overload"
+gem "rb_function_overload"
 ```
 
 Requires Ruby 3.0 or newer. The test suite has been run on Ruby 3.2.
@@ -47,7 +47,7 @@ instance variables (`@ivars`), helper method calls, and `next` for early returns
 
 ```ruby
 class PriceCalculator
-  include RubyOverload
+  include RbFunctionOverload
 
   def initialize(tax_rate)
     @tax_rate = tax_rate
@@ -94,10 +94,10 @@ calc.total(100, 15)  # => 106.25
 | Situation | Error |
 | --- | --- |
 | Called with a count that has no overload | `ArgumentError` |
-| Same name and same count declared twice | `RubyOverload::DuplicateOverloadError` |
-| No block, or a signature outside v0.1 scope | `RubyOverload::InvalidOverloadError` |
+| Same name and same count declared twice | `RbFunctionOverload::DuplicateOverloadError` |
+| No block, or a signature outside v0.1 scope | `RbFunctionOverload::InvalidOverloadError` |
 
-`DuplicateOverloadError` and `InvalidOverloadError` inherit from `RubyOverload::Error`.
+`DuplicateOverloadError` and `InvalidOverloadError` inherit from `RbFunctionOverload::Error`.
 A rejected declaration changes nothing: the first rejected overload of a name does
 not define the method, and a rejected duplicate leaves the original in place.
 

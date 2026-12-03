@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-module RubyOverload
+module RbFunctionOverload
   # Holds the implementations of ONE overloaded method, indexed by the number
   # of positional arguments each implementation takes.
   class Registry

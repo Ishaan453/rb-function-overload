@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
-require_relative "ruby_overload/version"
-require_relative "ruby_overload/registry"
-require_relative "ruby_overload/dispatcher"
+require_relative "rb_function_overload/version"
+require_relative "rb_function_overload/registry"
+require_relative "rb_function_overload/dispatcher"
 
 # Adds argument-count-based method overloading to a class:
 #
 #   class Calculator
-#     include RubyOverload
+#     include RbFunctionOverload
 #
 #     overload(:add) { |a| a }
 #     overload(:add) { |a, b| a + b }
@@ -15,7 +15,7 @@ require_relative "ruby_overload/dispatcher"
 #
 #   Calculator.new.add(1)    # => 1
 #   Calculator.new.add(1, 2) # => 3
-module RubyOverload
+module RbFunctionOverload
   class Error < StandardError; end
 
   # The same method name was overloaded twice with the same argument count.
