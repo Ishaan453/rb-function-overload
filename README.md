@@ -42,6 +42,44 @@ overload :name do |a, b|
 end
 ```
 
+Inside `do ... end`, you write ordinary Ruby—local variables, conditionals,
+instance variables (`@ivars`), helper method calls, and `next` for early returns:
+
+```ruby
+class PriceCalculator
+  include RubyOverload
+
+  def initialize(tax_rate)
+    @tax_rate = tax_rate
+  end
+
+  overload :total do |amount|
+    next 0 if amount <= 0
+
+    with_tax(amount)
+  end
+
+  overload :total do |amount, discount|
+    discounted = [amount - discount, 0].max
+    next 0 if discounted.zero?
+
+    subtotal = with_tax(discounted)
+    subtotal.round(2)
+  end
+
+  private
+
+  def with_tax(amount)
+    amount * (1 + @tax_rate)
+  end
+end
+
+calc = PriceCalculator.new(0.25)
+calc.total(-5)       # => 0
+calc.total(100)      # => 125.0
+calc.total(100, 15)  # => 106.25
+```
+
 - The argument count is read from the block's parameters. There is no separate
   count argument.
 - Use `do ... end` or parenthesised `{ ... }`. Writing `overload :add { ... }`
